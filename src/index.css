@@ -1,0 +1,317 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-sans: "Alexandria", "Cairo", "Tajawal", -apple-system, BlinkMacSystemFont, "SF Pro Display", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, monospace;
+  --color-studio-bg: #07080d;
+  --color-studio-panel: rgba(24, 27, 38, 0.56);
+  --color-studio-surface: rgba(255, 255, 255, 0.08);
+  --color-studio-elevated: rgba(255, 255, 255, 0.14);
+  --color-studio-border: rgba(255, 255, 255, 0.14);
+  --color-studio-accent: #5eead4;
+  --color-studio-accent-hover: #2dd4bf;
+  --color-studio-ink: #041315;
+}
+
+@layer base {
+  html,
+  body,
+  #root {
+    height: 100%;
+    height: 100dvh;
+    margin: 0;
+    padding: 0;
+    background-color: #07090f;
+    color: #f8fafc;
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+    overscroll-behavior: none;
+  }
+
+  /* Frosted iOS-style scrollbars */
+  ::-webkit-scrollbar {
+    width: 5px;
+    height: 5px;
+  }
+  ::-webkit-scrollbar-track {
+    background: transparent;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: rgba(255, 255, 255, 0.16);
+    border-radius: 9999px;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: rgba(255, 255, 255, 0.28);
+  }
+
+  input[type="range"] {
+    accent-color: #5eead4;
+  }
+
+  button:focus-visible,
+  input:focus-visible,
+  select:focus-visible,
+  textarea:focus-visible {
+    outline: 2px solid rgba(125, 211, 252, 0.72);
+    outline-offset: 2px;
+  }
+}
+
+/* Deep static GPU-friendly ambient aurora backdrop so transparent iOS glass visibly refracts color */
+.ios-ambient-bg {
+  background-color: #07090f;
+  background-image:
+    radial-gradient(ellipse 58% 48% at 14% 12%, rgba(56, 189, 248, 0.22) 0%, transparent 65%),
+    radial-gradient(ellipse 52% 46% at 86% 18%, rgba(167, 139, 250, 0.20) 0%, transparent 64%),
+    radial-gradient(ellipse 56% 52% at 72% 88%, rgba(45, 212, 191, 0.16) 0%, transparent 66%),
+    radial-gradient(ellipse 48% 42% at 22% 84%, rgba(244, 114, 182, 0.12) 0%, transparent 64%),
+    linear-gradient(160deg, #0b1020 0%, #07090f 52%, #0a121b 100%);
+}
+
+/* Primary frosted glass chrome (TopBar, ToolPanel, Inspector, Timeline, Modals) */
+.ios-glass-chrome {
+  background: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.085) 0%,
+    rgba(16, 20, 32, 0.68) 100%
+  );
+  backdrop-filter: blur(10px) saturate(125%);
+  -webkit-backdrop-filter: blur(10px) saturate(125%);
+  border-color: rgba(255, 255, 255, 0.13);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.16),
+    0 10px 28px rgba(0, 0, 0, 0.28);
+  transform: translateZ(0);
+}
+
+/* Elevated frosted card (no nested backdrop-filter so video playback never stutters!) */
+.ios-glass-card {
+  background: linear-gradient(
+    145deg,
+    rgba(255, 255, 255, 0.11) 0%,
+    rgba(255, 255, 255, 0.04) 100%
+  );
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.16);
+}
+
+.ios-glass-card:hover {
+  background: linear-gradient(
+    145deg,
+    rgba(255, 255, 255, 0.155) 0%,
+    rgba(255, 255, 255, 0.06) 100%
+  );
+  border-color: rgba(255, 255, 255, 0.24);
+}
+
+/* Luminous glass button */
+.ios-glass-btn {
+  background: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.15) 0%,
+    rgba(255, 255, 255, 0.06) 100%
+  );
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.24);
+  transition: transform 140ms cubic-bezier(0.16, 1, 0.3, 1), background-color 140ms ease, border-color 140ms ease;
+}
+
+.ios-glass-btn:hover {
+  background: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.22) 0%,
+    rgba(255, 255, 255, 0.09) 100%
+  );
+  border-color: rgba(255, 255, 255, 0.32);
+}
+
+.ios-glass-btn:active {
+  transform: scale(0.97);
+}
+
+/* Primary frosted glass accent CTA */
+.ios-accent-btn {
+  background: linear-gradient(135deg, rgba(125, 211, 252, 0.92) 0%, rgba(45, 212, 191, 0.92) 100%);
+  border: 1px solid rgba(255, 255, 255, 0.45);
+  color: #05161a;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.6),
+    0 8px 24px rgba(45, 212, 191, 0.28);
+  transition: transform 140ms cubic-bezier(0.16, 1, 0.3, 1), filter 140ms ease;
+}
+
+.ios-accent-btn:hover {
+  filter: brightness(1.06);
+}
+
+.ios-accent-btn:active {
+  transform: scale(0.97);
+}
+
+/* iPhone-style rounded squircle glass icon tile */
+.ios-icon-tile {
+  background: linear-gradient(145deg, rgba(255, 255, 255, 0.16) 0%, rgba(255, 255, 255, 0.04) 100%);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  border-radius: 13px;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.28);
+}
+
+.ios-icon-tile-active {
+  background: linear-gradient(145deg, rgba(125, 211, 252, 0.34) 0%, rgba(45, 212, 191, 0.24) 100%);
+  border: 1px solid rgba(165, 243, 252, 0.62);
+  border-radius: 13px;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.5),
+    0 6px 18px rgba(45, 212, 191, 0.22);
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+.safe-pb {
+  padding-bottom: max(0.5rem, env(safe-area-inset-bottom));
+}
+
+@keyframes sheetSlideUp {
+  from {
+    transform: translate3d(0, 100%, 0);
+    opacity: 0.7;
+  }
+  to {
+    transform: translate3d(0, 0, 0);
+    opacity: 1;
+  }
+}
+
+@keyframes welcomeFadeUp {
+  from {
+    transform: translate3d(0, 10px, 0);
+    opacity: 0;
+  }
+  to {
+    transform: translate3d(0, 0, 0);
+    opacity: 1;
+  }
+}
+
+@keyframes sheenSweep {
+  0% {
+    transform: translate3d(-120%, 0, 0) skewX(-20deg);
+  }
+  100% {
+    transform: translate3d(220%, 0, 0) skewX(-20deg);
+  }
+}
+
+.animate-sheet-up {
+  animation: sheetSlideUp 220ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  will-change: transform, opacity;
+}
+
+.animate-welcome-up {
+  animation: welcomeFadeUp 340ms cubic-bezier(0.16, 1, 0.3, 1) backwards;
+  will-change: transform, opacity;
+}
+
+.animate-sheen-preview::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  width: 38%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.16), transparent);
+  animation: sheenSweep 3.2s ease-in-out infinite;
+  pointer-events: none;
+}
+
+@keyframes fxLightDrift {
+  0%, 100% {
+    transform: translate3d(-6%, -2%, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(8%, 4%, 0) scale(1.06);
+  }
+}
+
+@keyframes fxVhsBar {
+  0% {
+    transform: translate3d(0, -10%, 0);
+  }
+  100% {
+    transform: translate3d(0, 110%, 0);
+  }
+}
+
+@keyframes fxGrainShift {
+  0% { transform: translate3d(0, 0, 0); }
+  25% { transform: translate3d(-4%, 3%, 0); }
+  50% { transform: translate3d(3%, -4%, 0); }
+  75% { transform: translate3d(-2%, -3%, 0); }
+  100% { transform: translate3d(0, 0, 0); }
+}
+
+@keyframes fxPulseBorder {
+  0%, 100% { opacity: 0.15; }
+  50% { opacity: 0.78; }
+}
+
+@keyframes fxGlitchFlash {
+  0%, 84%, 100% { opacity: 0; transform: translate3d(0, 0, 0); }
+  86% { opacity: 0.85; transform: translate3d(3%, 0, 0); }
+  90% { opacity: 0.35; transform: translate3d(-4%, 0, 0); }
+  94% { opacity: 0.9; transform: translate3d(2%, 0, 0); }
+}
+
+.fx-light-leak {
+  animation: fxLightDrift 5s ease-in-out infinite;
+  will-change: transform;
+}
+
+.fx-vhs-scanlines {
+  background-image: repeating-linear-gradient(
+    to bottom,
+    transparent 0px,
+    transparent 3px,
+    rgba(0, 0, 0, 0.22) 3px,
+    rgba(0, 0, 0, 0.22) 5px
+  );
+}
+
+.fx-vhs-bar {
+  animation: fxVhsBar 3.6s linear infinite;
+  will-change: transform;
+}
+
+.fx-grain {
+  background-image: radial-gradient(rgba(255, 255, 255, 0.55) 0.7px, transparent 0.7px),
+    radial-gradient(rgba(255, 255, 255, 0.35) 0.6px, transparent 0.6px);
+  background-size: 9px 9px, 13px 13px;
+  background-position: 0 0, 4px 6px;
+  animation: fxGrainShift 0.32s steps(4) infinite;
+  will-change: transform;
+}
+
+.fx-pulse-border {
+  animation: fxPulseBorder 1s ease-in-out infinite;
+  will-change: opacity;
+}
+
+.fx-glitch-strip {
+  animation: fxGlitchFlash 1.4s steps(1) infinite;
+  will-change: opacity, transform;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-sheet-up,
+  .animate-welcome-up,
+  .animate-sheen-preview::after,
+  .fx-light-leak,
+  .fx-vhs-bar,
+  .fx-grain,
+  .fx-pulse-border,
+  .fx-glitch-strip {
+    animation: none !important;
+  }
+}
